@@ -1,0 +1,337 @@
+<template>
+
+    <lightning-card
+        title="Booking Confirmation"
+        icon-name="standard:booking">
+
+        <div class="slds-p-around_medium">
+
+            <!-- Flight Summary -->
+
+            <lightning-layout multiple-rows>
+
+                <lightning-layout-item size="12">
+
+                    <h2 class="slds-text-heading_medium">
+                        <template if:true={hasReturnOffer}>Departing Flight</template>
+                        <template if:false={hasReturnOffer}>Flight Summary</template>
+                    </h2>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+
+                    <p>
+                        <strong>Airline</strong>
+                    </p>
+
+                    <p>{selectedOffer.airlineName}</p>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+
+                    <p>
+                        <strong>Flight Number</strong>
+                    </p>
+
+                    <p>{selectedOffer.flightNumber}</p>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+
+                    <p>
+                        <strong>Route</strong>
+                    </p>
+
+                    <p>
+
+                        {selectedOffer.origin}
+
+                        →
+
+                        {selectedOffer.destination}
+
+                    </p>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+
+                    <p>
+                        <strong>Cabin</strong>
+                    </p>
+
+                    <p>{selectedOffer.seatClass}</p>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+
+                    <p>
+                        <strong>Departure</strong>
+                    </p>
+
+                    <p>{selectedOffer.departureTime}</p>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+
+                    <p>
+                        <strong>Arrival</strong>
+                    </p>
+
+                    <p>{selectedOffer.arrivalTime}</p>
+
+                </lightning-layout-item>
+
+            </lightning-layout>
+
+            <!-- Return Flight Summary (Round-Trip only) -->
+            <template if:true={hasReturnOffer}>
+
+                <br/>
+
+                <lightning-layout multiple-rows>
+
+                    <lightning-layout-item size="12">
+
+                        <h2 class="slds-text-heading_medium">
+                            Return Flight
+                        </h2>
+
+                    </lightning-layout-item>
+
+                    <lightning-layout-item size="6">
+
+                        <p>
+                            <strong>Airline</strong>
+                        </p>
+
+                        <p>{selectedReturnOffer.airlineName}</p>
+
+                    </lightning-layout-item>
+
+                    <lightning-layout-item size="6">
+
+                        <p>
+                            <strong>Flight Number</strong>
+                        </p>
+
+                        <p>{selectedReturnOffer.flightNumber}</p>
+
+                    </lightning-layout-item>
+
+                    <lightning-layout-item size="6">
+
+                        <p>
+                            <strong>Route</strong>
+                        </p>
+
+                        <p>
+
+                            {selectedReturnOffer.origin}
+
+                            →
+
+                            {selectedReturnOffer.destination}
+
+                        </p>
+
+                    </lightning-layout-item>
+
+                    <lightning-layout-item size="6">
+
+                        <p>
+                            <strong>Cabin</strong>
+                        </p>
+
+                        <p>{selectedReturnOffer.seatClass}</p>
+
+                    </lightning-layout-item>
+
+                    <lightning-layout-item size="6">
+
+                        <p>
+                            <strong>Departure</strong>
+                        </p>
+
+                        <p>{selectedReturnOffer.departureTime}</p>
+
+                    </lightning-layout-item>
+
+                    <lightning-layout-item size="6">
+
+                        <p>
+                            <strong>Arrival</strong>
+                        </p>
+
+                        <p>{selectedReturnOffer.arrivalTime}</p>
+
+                    </lightning-layout-item>
+
+                </lightning-layout>
+
+            </template>
+
+            <br/>
+
+            <!-- Passenger Summary -->
+
+            <h2 class="slds-text-heading_medium">
+
+                Passenger Details
+
+            </h2>
+
+            <template
+                for:each={passengers}
+                for:item="passenger">
+
+                <div
+                    key={passenger.id}
+                    class="slds-box slds-m-bottom_small">
+
+                    <p>
+
+                        <strong>Name :</strong>
+
+                        {passenger.firstName}
+
+                        {passenger.lastName}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Passenger Type :</strong>
+
+                        {passenger.passengerType}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Passport :</strong>
+
+                        {passenger.passportNumber}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Meal :</strong>
+
+                        {passenger.mealPreference}
+
+                    </p>
+
+                </div>
+
+            </template>
+
+            <br/>
+
+            <!-- Fare -->
+
+            <h2 class="slds-text-heading_medium">
+
+                Fare Summary
+
+            </h2>
+
+            <p>
+
+                Base Fare :
+
+                {selectedOffer.totalAmount}
+
+                {selectedOffer.currencyCode}
+
+            </p>
+
+            <template if:true={hasReturnOffer}>
+
+                <p>
+
+                    Return Fare :
+
+                    {selectedReturnOffer.totalAmount}
+
+                    {selectedReturnOffer.currencyCode}
+
+                </p>
+
+            </template>
+
+            <p>
+
+                Taxes :
+
+                Included
+
+            </p>
+
+            <h2>
+
+                Total :
+
+                {combinedFare}
+
+                {selectedOffer.currencyCode}
+
+            </h2>
+
+            <br/>
+
+            <!-- Terms -->
+
+            <lightning-input
+
+                type="checkbox"
+
+                label="I Agree to Terms & Conditions"
+
+                checked={acceptedTerms}
+
+                onchange={handleTerms}>
+
+            </lightning-input>
+
+            <br/>
+
+            <!-- Spinner -->
+
+            <template if:true={loading}>
+
+                <lightning-spinner
+
+                    alternative-text="Creating Booking"
+
+                    size="medium">
+
+                </lightning-spinner>
+
+            </template>
+
+            <!-- Confirm Button -->
+
+            <lightning-button
+
+                label="Confirm Booking"
+
+                variant="brand"
+
+                onclick={handleBooking}
+
+                disabled={disableButton}>
+
+            </lightning-button>
+
+        </div>
+
+    </lightning-card>
+
+</template>

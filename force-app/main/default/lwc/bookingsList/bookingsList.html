@@ -1,0 +1,16 @@
+<template>
+
+    <lightning-card
+        title="Recent 10 Bookings"
+        icon-name="standard:orders">
+
+        <lightning-datatable
+            key-field="Id"
+            data={bookings}
+            columns={columns}
+            hide-checkbox-column>
+        </lightning-datatable>
+
+    </lightning-card>
+
+</template>

@@ -1,0 +1,123 @@
+<template>
+
+    <!-- Quick Actions -->
+    <lightning-card title="Quick Actions" icon-name="utility:apps">
+
+        <div class="slds-p-around_medium">
+
+            <lightning-button
+                label="Search New Flight"
+                variant="brand"
+                onclick={handleSearchFlight}>
+            </lightning-button>
+
+        </div>
+
+    </lightning-card>
+
+    <template if:true={dashboard}>
+
+        <!-- Today's Metrics -->
+        <lightning-card
+            title="Today's Dashboard"
+            icon-name="standard:dashboard">
+
+            <div class="slds-grid slds-wrap slds-p-around_medium">
+
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-card title="Today's Bookings">
+                        <div class="slds-p-around_medium slds-align_absolute-center">
+                            <h1>{dashboard.todaysBookings}</h1>
+                        </div>
+                    </lightning-card>
+                </div>
+
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-card title="Today's Revenue">
+                        <div class="slds-p-around_medium slds-align_absolute-center">
+                            <h1>$ {dashboard.todaysRevenue}</h1>
+                        </div>
+                    </lightning-card>
+                </div>
+
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-card title="Pending Group Approvals">
+                        <div class="slds-p-around_medium slds-align_absolute-center">
+                            <h1>{dashboard.pendingGroupApprovals}</h1>
+                        </div>
+                    </lightning-card>
+                </div>
+
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-card title="Active Cancellation Cases">
+                        <div class="slds-p-around_medium slds-align_absolute-center">
+                            <h1>{dashboard.activeCancellationCases}</h1>
+                        </div>
+                    </lightning-card>
+                </div>
+
+            </div>
+
+        </lightning-card>
+
+        <!-- Overall Dashboard -->
+        <lightning-card
+            title="Overall Dashboard"
+            icon-name="standard:dashboard">
+
+            <div class="slds-grid slds-wrap slds-p-around_medium">
+
+                <div class="slds-col slds-size_1-of-5">
+                    <lightning-card title="Total Bookings">
+                        <div class="slds-p-around_medium slds-align_absolute-center">
+                            <h1>{dashboard.totalBookings}</h1>
+                        </div>
+                    </lightning-card>
+                </div>
+
+                <div class="slds-col slds-size_1-of-5">
+                    <lightning-card title="Confirmed">
+                        <div class="slds-p-around_medium slds-align_absolute-center">
+                            <h1>{dashboard.confirmedBookings}</h1>
+                        </div>
+                    </lightning-card>
+                </div>
+
+                <div class="slds-col slds-size_1-of-5">
+                    <lightning-card title="Cancelled">
+                        <div class="slds-p-around_medium slds-align_absolute-center">
+                            <h1>{dashboard.cancelledBookings}</h1>
+                        </div>
+                    </lightning-card>
+                </div>
+
+                <div class="slds-col slds-size_1-of-5">
+                    <lightning-card title="Revenue">
+                        <div class="slds-p-around_medium slds-align_absolute-center">
+                            <h1>$ {dashboard.revenue}</h1>
+                        </div>
+                    </lightning-card>
+                </div>
+
+                <div class="slds-col slds-size_1-of-5">
+                    <lightning-card title="Refunds">
+                        <div class="slds-p-around_medium slds-align_absolute-center">
+                            <h1>$ {dashboard.refunds}</h1>
+                        </div>
+                    </lightning-card>
+                </div>
+
+            </div>
+
+        </lightning-card>
+
+        <!-- Recent Bookings -->
+        <div class="slds-m-top_large">
+
+            <c-bookings-list></c-bookings-list>
+
+        </div>
+
+    </template>
+
+</template>

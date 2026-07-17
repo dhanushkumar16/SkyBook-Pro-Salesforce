@@ -1,0 +1,91 @@
+<template>
+
+    <lightning-card title="Booking Details" icon-name="standard:travel_and_places">
+
+        <div class="slds-p-around_medium">
+
+            <lightning-record-view-form record-id={recordId} object-api-name="Booking__c">
+
+                <div class="slds-form-element slds-m-bottom_small">
+                    <span class="slds-form-element__label">PNR</span>
+                    <div class="slds-form-element__control">
+                        <span class="slds-form-element__static">{pnr}</span>
+                    </div>
+                </div>
+
+                <lightning-output-field field-name="Passenger__c">
+                </lightning-output-field>
+
+                <lightning-output-field field-name="Flight__c">
+                </lightning-output-field>
+
+                <lightning-output-field field-name="Booking_Status__c">
+                </lightning-output-field>
+
+                <lightning-output-field field-name="Seat_Class__c">
+                </lightning-output-field>
+
+                <lightning-output-field field-name="Booking_Date__c">
+                </lightning-output-field>
+
+                <lightning-output-field field-name="Base_Fare__c">
+                </lightning-output-field>
+
+                <lightning-output-field field-name="Total_Amount__c">
+                </lightning-output-field>
+
+                <lightning-output-field field-name="Cancellation_Reason__c">
+                </lightning-output-field>
+
+            </lightning-record-view-form>
+
+            <!-- Round-Trip: show both flight legs -->
+            <template if:true={isRoundTrip}>
+
+                <div class="slds-m-top_medium">
+
+                    <h3 class="slds-text-heading_small slds-m-bottom_small">
+                        Flight Itinerary
+                    </h3>
+
+                    <template for:each={segments} for:item="segment">
+
+                        <div key={segment.Id} class="slds-box slds-m-bottom_small">
+
+                            <p><strong>{segment.legLabel}</strong></p>
+
+                            <p>
+                                {segment.Origin__c}
+                                →
+                                {segment.Destination__c}
+                            </p>
+
+                            <p>
+                                Flight {segment.Carrier_Code__c}{segment.Flight_Number__c}
+                            </p>
+
+                            <p>
+                                Departs: {segment.Departure_DateTime__c}
+                            </p>
+
+                            <p>
+                                Arrives: {segment.Arrival_DateTime__c}
+                            </p>
+
+                        </div>
+
+                    </template>
+
+                </div>
+
+            </template>
+            <template if:true={showRefundTracker}>
+                <c-refund-status-tracker booking-id={recordId}>
+                </c-refund-status-tracker>
+            </template>
+
+        </div>
+
+    </lightning-card>
+
+</template>

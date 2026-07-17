@@ -1,0 +1,14 @@
+.confirmed {
+    --slds-c-badge-color-background: #1B8A5A;
+    color: white;
+}
+
+.cancelled {
+    --slds-c-badge-color-background: #D64545;
+    color: white;
+}
+
+.draft {
+    --slds-c-badge-color-background: #F2A93B;
+    color: #241704;
+}

@@ -1,0 +1,46 @@
+.slds-p-around_medium {
+    counter-reset: sb-passenger;
+}
+
+.slds-box {
+    counter-increment: sb-passenger;
+    border-radius: 14px;
+    border: 1px solid var(--sb-border, #E1E8F2);
+    background: var(--sb-surface, #ffffff);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--sb-shadow, 0 8px 20px rgba(11,31,58,.06));
+}
+
+.slds-box.slds-theme_error {
+    border: 1px solid var(--sb-danger, #D64545);
+    background: #FDF2F2;
+}
+
+.slds-text-heading_small {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--sb-navy, #0B1F3A);
+}
+
+.slds-text-heading_small::before {
+    content: counter(sb-passenger);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--sb-sky, #2E8BC0);
+    color: #ffffff;
+    font-size: 12px;
+}
+
+lightning-input,
+lightning-combobox,
+lightning-dual-listbox {
+    margin-bottom: .5rem;
+}

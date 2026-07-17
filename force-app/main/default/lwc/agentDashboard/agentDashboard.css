@@ -1,0 +1,13 @@
+h1 {
+    font-size: 26px;
+    font-weight: 800;
+    text-align: center;
+    color: #0B1F3A;
+    margin: 0;
+}
+
+lightning-card {
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}

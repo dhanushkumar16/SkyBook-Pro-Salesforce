@@ -1,0 +1,26 @@
+<template>
+
+    <template if:true={hasFlights}>
+
+        <p class="sb-results-count">{flightOffers.length} flights found</p>
+
+        <template for:each={flightOffers} for:item="offer">
+
+            <c-flight-result-card
+                key={offer.offerId}
+                offer={offer}
+                onofferselected={handleOfferSelected}>
+            </c-flight-result-card>
+
+        </template>
+
+    </template>
+
+    <template if:false={hasFlights}>
+        <div class="sb-no-flights">
+            <lightning-icon icon-name="utility:warning" size="small"></lightning-icon>
+            <p>No Flights Found</p>
+        </div>
+    </template>
+
+</template>

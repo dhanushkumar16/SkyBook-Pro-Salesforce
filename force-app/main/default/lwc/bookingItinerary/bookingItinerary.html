@@ -1,0 +1,112 @@
+<template>
+
+    <template if:true={booking}>
+
+        <lightning-card
+            title="Flight Itinerary"
+            icon-name="standard:travel_and_places">
+
+            <div class="slds-p-around_medium">
+
+                <p>
+                    <b>Booking Reference :</b>
+                    {booking.Name}
+                </p>
+
+                <p>
+                    <b>Passenger :</b>
+                    {booking.Passenger__r.Name}
+                </p>
+
+                <template if:true={hasReturnLeg}>
+                    <p class="slds-text-title_bold slds-m-top_small">Departing Flight</p>
+                </template>
+
+                <p>
+                    <b>Flight :</b>
+                    {booking.Flight__r.Name}
+                </p>
+
+                <p>
+                    <b>Origin :</b>
+                    {booking.Flight__r.Origin_Airport__c}
+                </p>
+
+                <p>
+                    <b>Destination :</b>
+                    {booking.Flight__r.Destination_Airport__c}
+                </p>
+
+                <p>
+                    <b>Departure :</b>
+                    {booking.Flight__r.Departure_DateTime__c}
+                </p>
+
+                <p>
+                    <b>Arrival :</b>
+                    {booking.Flight__r.Arrival_DateTime__c}
+                </p>
+
+                <template if:true={hasReturnLeg}>
+
+                    <p class="slds-text-title_bold slds-m-top_small">Return Flight</p>
+
+                    <p>
+                        <b>Flight :</b>
+                        {returnSegment.Carrier_Code__c}{returnSegment.Flight_Number__c}
+                    </p>
+
+                    <p>
+                        <b>Origin :</b>
+                        {returnSegment.Origin__c}
+                    </p>
+
+                    <p>
+                        <b>Destination :</b>
+                        {returnSegment.Destination__c}
+                    </p>
+
+                    <p>
+                        <b>Departure :</b>
+                        {returnSegment.Departure_DateTime__c}
+                    </p>
+
+                    <p>
+                        <b>Arrival :</b>
+                        {returnSegment.Arrival_DateTime__c}
+                    </p>
+
+                </template>
+
+                <p class="slds-m-top_small">
+                    <b>Status :</b>
+                    {booking.Booking_Status__c}
+                </p>
+
+                <p>
+                    <b>Seat Class :</b>
+                    {booking.Seat_Class__c}
+                </p>
+
+                <p>
+                    <b>Total Amount :</b>
+                    $ {booking.Total_Amount__c}
+                </p>
+
+                <div class="slds-m-top_large">
+
+                    <lightning-button
+                        variant="brand"
+                        label="Print / Download"
+                        onclick={handlePrint}>
+                    </lightning-button>
+
+                </div>
+
+            </div>
+
+        </lightning-card>
+
+    </template>
+
+</template>

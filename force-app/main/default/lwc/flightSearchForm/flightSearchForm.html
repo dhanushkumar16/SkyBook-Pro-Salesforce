@@ -1,0 +1,96 @@
+<template>
+
+    <lightning-card title="Search Flights" icon-name="standard:travel_and_places">
+
+        <div class="slds-p-around_medium">
+
+            <lightning-radio-group
+                name="tripType"
+                label="Trip Type"
+                options={tripTypeOptions}
+                value={tripType}
+                onchange={handleTripTypeChange}>
+            </lightning-radio-group>
+
+            <div class="slds-grid slds-wrap slds-gutters">
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input
+                        label="Origin Airport"
+                        placeholder="Ex: HYD"
+                        value={origin}
+                        onchange={handleOriginChange}>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input
+                        label="Destination Airport"
+                        placeholder="Ex: DEL"
+                        value={destination}
+                        onchange={handleDestinationChange}>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input
+                        type="date"
+                        label="Departure Date"
+                        value={departureDate}
+                        onchange={handleDepartureDateChange}>
+                    </lightning-input>
+                </div>
+
+                <template if:true={isRoundTrip}>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input
+                            type="date"
+                            label="Return Date"
+                            value={returnDate}
+                            onchange={handleReturnDateChange}>
+                        </lightning-input>
+                    </div>
+                </template>
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-combobox
+                        label="Cabin Class"
+                        value={cabinClass}
+                        options={cabinOptions}
+                        onchange={handleCabinChange}>
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input
+                        type="number"
+                        label="Adults"
+                        value={adults}
+                        min="1"
+                        onchange={handleAdultsChange}>
+                    </lightning-input>
+                </div>
+
+            </div>
+
+            <div class="slds-m-top_medium">
+
+                <lightning-button
+                    label="Search Flights"
+                    variant="brand"
+                    onclick={handleSearch}>
+                </lightning-button>
+
+            </div>
+
+            <template if:true={loading}>
+                <lightning-spinner
+                    alternative-text="Searching Flights">
+                </lightning-spinner>
+            </template>
+
+        </div>
+
+    </lightning-card>
+
+</template>

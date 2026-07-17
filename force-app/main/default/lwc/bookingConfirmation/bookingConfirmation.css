@@ -1,0 +1,36 @@
+.slds-text-heading_medium {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    color: var(--sb-sky, #2E8BC0);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--sb-border, #E1E8F2);
+}
+
+.slds-box {
+    border-radius: 12px;
+    border: 1px solid var(--sb-border, #E1E8F2);
+    background: var(--sb-surface, #ffffff);
+    padding: 16px 18px;
+}
+
+/* Fare total callout */
+h2:last-of-type {
+    background: linear-gradient(120deg, var(--sb-navy, #0B1F3A), var(--sb-navy-2, #123A66));
+    color: #ffffff;
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+lightning-button[variant="brand"] {
+    --slds-c-button-radius-border: 999px;
+    margin-top: 12px;
+}
+
+lightning-input[type="checkbox"] {
+    margin: 8px 0;
+}

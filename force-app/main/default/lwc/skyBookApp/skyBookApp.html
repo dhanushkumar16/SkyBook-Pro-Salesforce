@@ -1,0 +1,194 @@
+<template>
+
+    <div class="sb-app">
+
+        <!-- ============================== -->
+        <!-- Hero / Brand Header            -->
+        <!-- ============================== -->
+        <header class="sb-hero">
+            <div class="sb-hero-inner">
+                <div class="sb-brand">
+                    <span class="sb-brand-icon">
+                        <svg viewBox="0 0 24 24" class="sb-plane-svg" aria-hidden="true">
+                            <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2.5 1.8V22l3.5-1 3.5 1v-1.2L12 19v-5.5l9 2.5z"></path>
+                        </svg>
+                    </span>
+                    <div>
+                        <p class="sb-brand-name">SkyBook Pro</p>
+                        <p class="sb-brand-tag">Search, book and manage your flights in one place</p>
+                    </div>
+                </div>
+
+                <!-- Custom Pill Nav -->
+                <nav class="sb-nav">
+                    <button type="button" class={bookingTabClass} data-tab="booking" onclick={handleTabClick}>
+                        Book a Flight
+                    </button>
+                    <button type="button" class={myBookingsTabClass} data-tab="mybookings" onclick={handleTabClick}>
+                        My Bookings
+                    </button>
+                    <button type="button" class={agentTabClass} data-tab="agent" onclick={handleTabClick}>
+                        Agent Dashboard
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- ============================== -->
+        <!-- TAB: Book a Flight (wizard)    -->
+        <!-- ============================== -->
+        <template if:true={isBookingTab}>
+
+            <div class="sb-wizard">
+
+                <!-- Progress Indicator -->
+                <template if:true={showProgress}>
+                    <div class="sb-progress-wrap">
+                        <lightning-progress-indicator current-step={progressStep} type="base" variant="base">
+                            <lightning-progress-step label="Search & Select" value="search"></lightning-progress-step>
+                            <lightning-progress-step label="Passenger Details" value="passengers"></lightning-progress-step>
+                            <lightning-progress-step label="Confirm & Pay" value="confirm"></lightning-progress-step>
+                            <lightning-progress-step label="Confirmation" value="success"></lightning-progress-step>
+                        </lightning-progress-indicator>
+                    </div>
+                </template>
+
+                <!-- STEP: Search -->
+                <template if:true={isSearchStep}>
+
+                    <c-flight-search-form onflightsearch={handleFlightSearch}></c-flight-search-form>
+
+                    <template if:true={loading}>
+                        <div class="sb-loading">
+                            <lightning-spinner alternative-text="Searching Flights" size="medium"></lightning-spinner>
+                            <p class="sb-loading-text">Searching flights for you…</p>
+                        </div>
+                    </template>
+
+                    <template if:true={noResultsFound}>
+                        <div class="sb-empty-state">
+                            <lightning-icon icon-name="utility:warning" size="small" variant="warning"></lightning-icon>
+                            <p>No flights found for this search. Try different dates or airports.</p>
+                        </div>
+                    </template>
+
+                </template>
+
+                <!-- STEP: Results (Outbound) -->
+                <template if:true={isResultsStep}>
+
+                    <div class="sb-step-header">
+                        <button type="button" class="sb-back-link" onclick={handleBackToSearch}>
+                            <lightning-icon icon-name="utility:back" size="x-small"></lightning-icon>
+                            <span>Back to Search</span>
+                        </button>
+                    </div>
+
+                    <template if:true={isRoundTrip}>
+                        <p class="sb-leg-heading">Departing Flight</p>
+                    </template>
+
+                    <div class="sb-step-body">
+                        <c-flight-results-list flight-offers={flightOffers} onofferselected={handleOfferSelected}>
+                        </c-flight-results-list>
+                    </div>
+
+                </template>
+
+                <!-- STEP: Results (Return) -->
+                <template if:true={isReturnResultsStep}>
+
+                    <div class="sb-step-header">
+                        <button type="button" class="sb-back-link" onclick={handleBackToResults}>
+                            <lightning-icon icon-name="utility:back" size="x-small"></lightning-icon>
+                            <span>Back to Departing Flights</span>
+                        </button>
+                    </div>
+
+                    <p class="sb-leg-heading">Return Flight</p>
+
+                    <div class="sb-step-body">
+                        <c-flight-results-list flight-offers={returnFlightOffers} onofferselected={handleReturnOfferSelected}>
+                        </c-flight-results-list>
+                    </div>
+
+                </template>
+
+                <!-- STEP: Passenger Details -->
+                <template if:true={isPassengersStep}>
+
+                    <div class="sb-step-header">
+                        <button type="button" class="sb-back-link" onclick={handleBackToPassengersPrevious}>
+                            <lightning-icon icon-name="utility:back" size="x-small"></lightning-icon>
+                            <span>Back to Flights</span>
+                        </button>
+                    </div>
+
+                    <div class="sb-step-body">
+                        <c-passenger-details-form passenger-count={selectedPassengers} international-route={isInternational}
+                            onpassengersvalidated={handlePassengersValidated}>
+                        </c-passenger-details-form>
+                    </div>
+
+                </template>
+
+                <!-- STEP: Booking Confirmation -->
+                <template if:true={isConfirmStep}>
+
+                    <div class="sb-step-header">
+                        <button type="button" class="sb-back-link" onclick={handleBackToPassengers}>
+                            <lightning-icon icon-name="utility:back" size="x-small"></lightning-icon>
+                            <span>Back to Passenger Details</span>
+                        </button>
+                    </div>
+
+                    <div class="sb-step-body">
+                        <c-booking-confirmation selected-offer={selectedOffer} selected-return-offer={selectedReturnOffer}
+                            passengers={passengers} contact-id={contactId} flight-id={flightId}
+                            onbookingcreated={handleBookingCreated}>
+                        </c-booking-confirmation>
+                    </div>
+
+                </template>
+
+                <!-- STEP: Booking Success -->
+                <template if:true={isSuccessStep}>
+
+                    <div class="sb-step-body">
+                        <c-booking-success booking-id={bookingId} booking-name={bookingName} selected-offer={selectedOffer}
+                            selected-return-offer={selectedReturnOffer} passengers={passengers}>
+                        </c-booking-success>
+                    </div>
+
+                    <div class="sb-step-header sb-step-header_center">
+                        <lightning-button label="New Search" variant="brand" icon-name="utility:add" onclick={handleNewSearch}></lightning-button>
+                    </div>
+
+                </template>
+
+            </div>
+
+        </template>
+
+        <!-- ============================== -->
+        <!-- TAB: My Bookings               -->
+        <!-- ============================== -->
+        <template if:true={isMyBookingsTab}>
+            <div class="sb-wizard">
+                <c-my-bookings-dashboard></c-my-bookings-dashboard>
+            </div>
+        </template>
+
+        <!-- ============================== -->
+        <!-- TAB: Agent Dashboard           -->
+        <!-- ============================== -->
+        <template if:true={isAgentTab}>
+            <div class="sb-wizard">
+                <c-agent-dashboard onsearchflight={handleAgentSearchFlight}>
+                </c-agent-dashboard>
+            </div>
+        </template>
+
+    </div>
+
+</template>

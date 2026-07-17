@@ -1,0 +1,33 @@
+<template>
+
+    <lightning-card
+        title="Refund Status"
+        icon-name="standard:refund">
+
+        <div class="tracker">
+
+            <div class={initiatedClass}>
+                Initiated
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+            <div class={processingClass}>
+                Processing
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+            <div class={completedClass}>
+                Completed
+            </div>
+
+        </div>
+
+    </lightning-card>
+
+</template>

@@ -1,0 +1,36 @@
+.slds-p-around_large {
+    text-align: center;
+}
+
+.slds-text-heading_large.slds-text-color_success {
+    color: var(--sb-success, #1B8A5A) !important;
+    font-size: 22px;
+}
+
+.slds-p-around_large::before {
+    content: "✓";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: var(--sb-success, #1B8A5A);
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.slds-p-around_large p {
+    text-align: left;
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--sb-border, #E1E8F2);
+}
+
+lightning-button {
+    margin-top: 20px;
+}

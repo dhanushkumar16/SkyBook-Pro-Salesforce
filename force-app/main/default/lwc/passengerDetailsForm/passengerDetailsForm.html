@@ -1,0 +1,101 @@
+<template>
+
+    <lightning-card title="Passenger Details" icon-name="standard:people">
+
+        <div class="slds-p-around_medium">
+
+            <template for:each={passengers} for:item="passenger">
+
+                <div key={passenger.id} class={passenger.cssClass}>
+
+                    <h2 class="slds-text-heading_small slds-m-bottom_small">
+                        Passenger {passenger.id}
+                    </h2>
+
+                    <div class="slds-grid slds-wrap slds-gutters">
+
+                        <!-- First Name -->
+                        <div class="slds-col slds-size_1-of-2">
+
+                            <lightning-input data-id={passenger.id} data-field="firstName" label="First Name"
+                                value={passenger.firstName} onchange={handleChange}>
+                            </lightning-input>
+
+                        </div>
+
+                        <!-- Last Name -->
+                        <div class="slds-col slds-size_1-of-2">
+
+                            <lightning-input data-id={passenger.id} data-field="lastName" label="Last Name"
+                                value={passenger.lastName} onchange={handleChange}>
+                            </lightning-input>
+
+                        </div>
+                        <!-- Email -->
+                        <div class="slds-col slds-size_1-of-2">
+
+                            <lightning-input type="email" data-id={passenger.id} data-field="email" label="Email"
+                                value={passenger.email} onchange={handleChange}>
+                            </lightning-input>
+
+                        </div>
+
+                        <!-- Date of Birth -->
+                        <div class="slds-col slds-size_1-of-2">
+
+                            <lightning-input type="date" data-id={passenger.id} data-field="dateOfBirth"
+                                label="Date Of Birth" value={passenger.dateOfBirth} onchange={handleChange}>
+                            </lightning-input>
+
+                        </div>
+
+                        <!-- Passenger Type -->
+                        <div class="slds-col slds-size_1-of-2">
+
+                            <lightning-combobox data-id={passenger.id} data-field="passengerType" label="Passenger Type"
+                                value={passenger.passengerType} options={passengerTypeOptions} onchange={handleChange}>
+                            </lightning-combobox>
+
+                        </div>
+
+                        <!-- Passport -->
+                        <template if:true={internationalRoute}>
+
+                            <div class="slds-col slds-size_1-of-2">
+
+                                <lightning-input data-id={passenger.id} data-field="passportNumber"
+                                    label="Passport Number" value={passenger.passportNumber} onchange={handleChange}>
+                                </lightning-input>
+
+                            </div>
+
+                        </template>
+
+                        <!-- Meal Preference -->
+                        <div class="slds-col slds-size_1-of-2">
+
+                            <lightning-dual-listbox data-id={passenger.id} data-field="mealPreference"
+                                label="Meal Preference" source-label="Available" selected-label="Selected"
+                                options={mealOptions} value={passenger.mealPreference} onchange={handleChange}>
+                            </lightning-dual-listbox>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </template>
+
+            <div class="slds-align_absolute-center slds-m-top_large">
+
+                <lightning-button label="Validate Passengers" variant="brand" onclick={handleValidate}>
+                </lightning-button>
+
+            </div>
+
+        </div>
+
+    </lightning-card>
+
+</template>

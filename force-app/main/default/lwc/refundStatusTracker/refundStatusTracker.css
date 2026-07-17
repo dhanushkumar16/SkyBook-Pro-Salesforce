@@ -1,0 +1,43 @@
+.tracker{
+
+    padding:20px;
+
+    font-size:16px;
+
+}
+
+.active{
+
+    background:#2e844a;
+
+    color:white;
+
+    padding:10px;
+
+    border-radius:6px;
+
+    font-weight:bold;
+
+}
+
+.completed{
+
+    background:#4bc076;
+
+    color:white;
+
+    padding:10px;
+
+    border-radius:6px;
+
+}
+
+.arrow{
+
+    text-align:center;
+
+    font-size:24px;
+
+    margin:10px;
+
+}

@@ -1,0 +1,57 @@
+<template>
+
+    <div class="sb-ticket">
+
+        <div class="sb-ticket-main">
+
+            <div class="sb-ticket-airline">
+                <lightning-icon icon-name="utility:travel_and_places" size="x-small" class="sb-ticket-icon"></lightning-icon>
+                <h2 class="sb-ticket-airline-name">{offer.airlineName}</h2>
+                <span class="sb-ticket-flightno">{offer.flightNumber}</span>
+            </div>
+
+            <div class="sb-ticket-route">
+                <div class="sb-ticket-point">
+                    <p class="sb-ticket-time">{offer.departureTime}</p>
+                    <p class="sb-ticket-code">{offer.origin}</p>
+                </div>
+
+                <div class="sb-ticket-path">
+                    <span class="sb-ticket-duration">{offer.duration}</span>
+                    <div class="sb-ticket-line">
+                        <svg viewBox="0 0 24 24" class="sb-ticket-plane" aria-hidden="true">
+                            <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2.5 1.8V22l3.5-1 3.5 1v-1.2L12 19v-5.5l9 2.5z"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="sb-ticket-point sb-ticket-point_end">
+                    <p class="sb-ticket-time">{offer.arrivalTime}</p>
+                    <p class="sb-ticket-code">{offer.destination}</p>
+                </div>
+            </div>
+
+            <div class="sb-ticket-cabin">
+                <lightning-badge label={offer.seatClass} class="sb-cabin-badge"></lightning-badge>
+            </div>
+
+        </div>
+
+        <div class="sb-ticket-divider"></div>
+
+        <div class="sb-ticket-price">
+            <p class="sb-price-label">Total Fare</p>
+            <p class="sb-price-amount">{offer.totalAmount}</p>
+            <p class="sb-price-currency">{offer.currencyCode}</p>
+
+            <lightning-button
+                label="Select"
+                variant="brand"
+                class="sb-select-btn"
+                onclick={handleSelect}>
+            </lightning-button>
+        </div>
+
+    </div>
+
+</template>

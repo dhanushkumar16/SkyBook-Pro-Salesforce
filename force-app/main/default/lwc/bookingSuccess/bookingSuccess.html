@@ -1,0 +1,156 @@
+<template>
+
+    <lightning-card
+        title="Booking Successful"
+        icon-name="utility:success">
+
+        <div class="slds-p-around_large">
+
+            <h1 class="slds-text-heading_large slds-text-color_success">
+
+                Booking Confirmed Successfully!
+
+            </h1>
+
+            <br/>
+
+            <p>
+
+                <strong>Booking Id</strong>
+
+                <br/>
+
+                {bookingId}
+
+            </p>
+
+            <br/>
+
+            <p>
+
+                <strong>PNR</strong>
+
+                <br/>
+
+                {bookingName}
+
+            </p>
+
+            <br/>
+
+            <p>
+
+                <strong>Airline</strong>
+
+                <br/>
+
+                {selectedOffer.airlineName}
+
+            </p>
+
+            <br/>
+
+            <p>
+
+                <strong>Flight Number</strong>
+
+                <br/>
+
+                {selectedOffer.flightNumber}
+
+            </p>
+
+            <br/>
+
+            <p>
+
+                <strong>Route</strong>
+
+                <br/>
+
+                {selectedOffer.origin}
+                →
+                {selectedOffer.destination}
+
+            </p>
+
+            <br/>
+
+            <template if:true={hasReturnOffer}>
+
+                <p>
+
+                    <strong>Return Flight</strong>
+
+                    <br/>
+
+                    {selectedReturnOffer.airlineName}
+                    {selectedReturnOffer.flightNumber}
+
+                </p>
+
+                <br/>
+
+                <p>
+
+                    <strong>Return Route</strong>
+
+                    <br/>
+
+                    {selectedReturnOffer.origin}
+                    →
+                    {selectedReturnOffer.destination}
+
+                </p>
+
+                <br/>
+
+            </template>
+
+            <p>
+
+                <strong>Total Passengers</strong>
+
+                <br/>
+
+                {passengerCount}
+
+            </p>
+
+            <br/>
+
+            <lightning-button
+
+                label="View Booking"
+
+                variant="brand"
+
+                onclick={viewBooking}>
+
+            </lightning-button>
+
+            <lightning-button
+
+                label="Search Another Flight"
+
+                class="slds-m-left_small"
+
+                onclick={searchAgain}>
+
+            </lightning-button>
+
+            <lightning-button
+
+                label="Go To Dashboard"
+
+                class="slds-m-left_small"
+
+                onclick={goDashboard}>
+
+            </lightning-button>
+
+        </div>
+
+    </lightning-card>
+
+</template>

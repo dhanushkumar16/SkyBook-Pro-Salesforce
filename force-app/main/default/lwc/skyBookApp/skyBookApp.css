@@ -1,0 +1,221 @@
+/* ==========================================================
+   SkyBook Pro — Design Tokens
+   These custom properties cross the shadow-DOM boundary,
+   so child components (flightSearchForm, flightResultCard,
+   passengerDetailsForm, etc.) can read them too.
+   ========================================================== */
+:host {
+    --sb-navy: #0B1F3A;
+    --sb-navy-2: #123A66;
+    --sb-sky: #2E8BC0;
+    --sb-sky-light: #8FD3E8;
+    --sb-amber: #F2A93B;
+    --sb-amber-dark: #D98C1F;
+    --sb-bg: #F3F6FB;
+    --sb-surface: #FFFFFF;
+    --sb-text: #142033;
+    --sb-text-muted: #5B6B85;
+    --sb-success: #1B8A5A;
+    --sb-danger: #D64545;
+    --sb-border: #E1E8F2;
+    --sb-radius: 16px;
+    --sb-shadow: 0 10px 28px rgba(11, 31, 58, .08);
+
+    /* Re-skin the standard SLDS brand button everywhere (Search, Select, Confirm…) */
+    --slds-c-button-brand-color-background: var(--sb-amber);
+    --slds-c-button-brand-color-background-hover: var(--sb-amber-dark);
+    --slds-c-button-brand-color-background-active: var(--sb-amber-dark);
+    --slds-c-button-brand-color-border: var(--sb-amber-dark);
+    --slds-c-button-brand-text-color: #241704;
+    --slds-c-button-brand-text-color-hover: #241704;
+    --slds-c-button-radius-border: 8px;
+
+    /* Progress indicator re-skin */
+    --slds-c-progress-bar-color-background: var(--sb-sky);
+    --slds-c-progress-marker-color-background-success: var(--sb-navy);
+
+    display: block;
+    background: var(--sb-bg);
+    min-height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--sb-text);
+}
+
+/* ==========================================================
+   Hero / Brand Header
+   ========================================================== */
+.sb-hero {
+    background: linear-gradient(120deg, var(--sb-navy) 0%, var(--sb-navy-2) 60%, var(--sb-sky) 130%);
+    padding: 20px 32px;
+}
+
+.sb-hero-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.sb-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sb-brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .12);
+}
+
+.sb-plane-svg {
+    width: 20px;
+    height: 20px;
+    fill: #ffffff;
+}
+
+.sb-brand-name {
+    margin: 0;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: .2px;
+}
+
+.sb-brand-tag {
+    margin: 2px 0 0;
+    color: rgba(255, 255, 255, .72);
+    font-size: 12px;
+}
+
+/* Custom pill nav — replaces the default lightning-tabset look */
+.sb-nav {
+    display: flex;
+    gap: 4px;
+    background: rgba(255, 255, 255, .08);
+    padding: 4px;
+    border-radius: 999px;
+}
+
+.sb-navtab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, .78);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+}
+
+.sb-navtab:hover {
+    color: #ffffff;
+}
+
+.sb-navtab_active {
+    background: var(--sb-amber);
+    color: #241704;
+}
+
+/* ==========================================================
+   Wizard Body
+   ========================================================== */
+.sb-wizard {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 28px 20px 48px;
+}
+
+.sb-progress-wrap {
+    background: var(--sb-surface);
+    border-radius: var(--sb-radius);
+    box-shadow: var(--sb-shadow);
+    padding: 22px 24px 6px;
+    margin-bottom: 24px;
+}
+
+.sb-step-header {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 14px;
+}
+
+.sb-step-header_center {
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.sb-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    color: var(--sb-sky);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 4px;
+}
+
+.sb-back-link:hover {
+    color: var(--sb-navy);
+}
+
+.sb-step-body {
+    animation: sb-fade-in .18s ease;
+}
+
+@keyframes sb-fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.sb-leg-heading {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--sb-sky, #2E8BC0);
+    margin: 0 0 10px 4px;
+}
+
+.sb-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 32px 0;
+    position: relative;
+    min-height: 80px;
+}
+
+.sb-loading-text {
+    color: var(--sb-text-muted);
+    font-size: 13px;
+}
+
+.sb-empty-state {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--sb-surface);
+    border: 1px dashed var(--sb-border);
+    border-radius: var(--sb-radius);
+    padding: 18px 20px;
+    margin-top: 18px;
+    color: var(--sb-text-muted);
+}
+
+.sb-empty-state p {
+    margin: 0;
+}

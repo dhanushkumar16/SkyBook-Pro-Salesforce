@@ -1,0 +1,17 @@
+.sb-results-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sb-text-muted, #5B6B85);
+    margin: 0 0 12px 4px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+
+.sb-no-flights {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 48px 0;
+    color: var(--sb-text-muted, #5B6B85);
+}
